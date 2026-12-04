@@ -3,7 +3,7 @@
   "short_name": "Colorimetria",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f7f2eb",
-  "theme_color": "#3d3028",
-  "description": "Calculadora privada de fórmulas de colorimetria com biblioteca local."
+  "background_color": "#f5eff3",
+  "theme_color": "#251b29",
+  "description": "Calcule fórmulas capilares, compare alturas de tom e organize suas receitas de bancada."
 }

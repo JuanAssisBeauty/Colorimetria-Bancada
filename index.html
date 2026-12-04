@@ -3,79 +3,350 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#3d3028">
+<meta name="theme-color" content="#251b29">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Colorimetria">
 <link rel="manifest" href="manifest.json">
 <title>Colorimetria | Bancada</title>
 <style>
-:root{--ink:#342820;--muted:#796b60;--paper:#f7f2eb;--card:#fffdf9;--line:#e6d9cb;--accent:#795b45;--soft:#eee3d7;--warn:#fff1d8}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
-header{padding:22px 18px 18px;background:linear-gradient(135deg,#49382d,#7b5c45);color:#fff}
-.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2px;opacity:.8}h1{font-size:26px;margin:7px 0 4px}header p{margin:0;color:#f0e6dc;font-size:13px}
-main{padding:16px;max-width:720px;margin:auto}.tabs{position:fixed;z-index:4;bottom:0;left:0;right:0;background:#fffdf9;border-top:1px solid var(--line);display:flex;padding:8px 4px calc(8px + env(safe-area-inset-bottom));justify-content:space-around}.tabs button{border:0;background:none;color:var(--muted);font-size:11px;padding:7px 5px;flex:1}.tabs button b{display:block;font-size:19px;font-weight:500;margin-bottom:2px}.tabs button.active{color:var(--accent);font-weight:700}
-.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:13px;box-shadow:0 2px 8px #49382d08}.card h2{font-size:17px;margin:0 0 13px}.hint{font-size:12px;color:var(--muted);line-height:1.45}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{margin-bottom:12px}.field:last-child{margin-bottom:0}label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}input,select,textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px;color:var(--ink);font:inherit;min-width:0}textarea{min-height:76px;resize:vertical}.btn{border:0;border-radius:11px;padding:12px 14px;background:var(--accent);color:#fff;font-weight:650;font-size:14px;cursor:pointer}.btn.secondary{background:var(--soft);color:var(--ink)}.btn.danger{background:#8b3830}.btn.full{width:100%}.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.result{background:#f0e6dc;border-radius:13px;padding:13px;margin-top:12px}.result strong{font-size:22px;display:block}.formula-row{display:grid;grid-template-columns:1fr 82px 34px;gap:7px;align-items:center;margin-bottom:8px}.formula-row input{padding:10px}.formula-row button{border:0;background:#f5e4e0;color:#8b3830;border-radius:9px;height:40px;font-size:18px}.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}.item h3{font-size:15px;margin:0 0 5px}.item p{font-size:12px;color:var(--muted);margin:4px 0;white-space:pre-wrap}.item-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.small{font-size:12px}.notice{background:var(--warn);border:1px solid #f0d9a9;padding:12px;border-radius:12px;font-size:12px;line-height:1.5;margin-bottom:13px}.pill{display:inline-block;background:var(--soft);padding:4px 8px;border-radius:30px;font-size:11px;color:var(--accent);margin:2px 4px 2px 0}.empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}.section-title{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:18px 3px 8px}
-@media(min-width:600px){main{padding:24px}.grid.wide{grid-template-columns:repeat(3,1fr)}}
+:root {
+  color-scheme: light;
+  --ink: #2b202a; --muted: #675963; --paper: #f5eff3; --card: #fffcfd;
+  --line: #ded2db; --accent: #713a60; --accent-hover: #592b4b;
+  --soft: #f0e3ec; --dark: #251b29; --hero: #523549; --copper: #e4ab95;
+  --danger: #8e393f; --warn: #fff1df;
+  --swatch-1: #8b536e; --swatch-2: #b76149; --swatch-3: #ba8c69; --swatch-4: #866d90; --swatch-5: #98744f;
+}
+:root[data-theme="verde"] {
+  --ink: #26342b; --muted: #516258; --paper: #eef3ee; --card: #fcfefa;
+  --line: #ced9cf; --accent: #356149; --accent-hover: #294c39; --soft: #e3eee4;
+  --dark: #1a3025; --hero: #395a42; --copper: #efd393;
+}
+:root[data-theme="azul"] {
+  --ink: #233145; --muted: #53637b; --paper: #eef3f9; --card: #fcfdff;
+  --line: #d3dce8; --accent: #355880; --accent-hover: #284465; --soft: #e1eaf5;
+  --dark: #1c283d; --hero: #365170; --copper: #ffbcaa;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0; padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  background: var(--paper); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif;
+}
+h1, h2, h3, p, dl, dd { margin: 0 }
+a { color: inherit }
+button, select { cursor: pointer }
+button:disabled { cursor: default; opacity: .55 }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+.masthead { background: var(--dark); color: white }
+.masthead-inner, main, .tabs { max-width: 1160px; margin-inline: auto }
+.masthead-inner { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px clamp(16px, 3vw, 32px) }
+.brand { display: inline-flex; gap: 11px; align-items: center; font-weight: 700; text-decoration: none }
+.brand small { font-size: inherit; font-weight: 400; color: #f0dee9 }
+.brand-mark {
+  display: block; border: 1px solid #f9d8c8; width: 24px; height: 24px;
+  border-radius: 50%; background: conic-gradient(#edd2bd 0 25%, #af6d82 25% 50%, #583447 50% 75%, #d2977e 75% 100%);
+}
+.appearance {
+  background: transparent; color: white; border: 1px solid #ffffff65;
+  border-radius: 9px; min-height: 42px; padding: 8px 12px; font: inherit; font-size: .875rem;
+}
+.masthead :focus-visible { outline-color: var(--copper) }
+.appearance-panel {
+  position: absolute; top: calc(100% - 5px); right: clamp(16px, 3vw, 32px); z-index: 5;
+  width: min(295px, calc(100vw - 32px)); background: var(--card); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: 0 12px 35px #251b2933;
+}
+.appearance-panel select { margin-top: 2px }
+.appearance-panel input { margin-bottom: 12px }
+.appearance-panel :focus-visible { outline-color: var(--accent) }
+.tabs {
+  position: fixed; z-index: 4; bottom: 0; left: 0; right: 0;
+  display: flex; background: var(--card); border-top: 1px solid var(--line);
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+}
+.tabs button {
+  flex: 1 1 auto; border: 0; background: transparent; color: var(--muted); font: inherit;
+  font-size: .875rem; font-weight: 650; border-radius: 8px; padding: 8px 5px; min-height: 44px;
+}
+.tabs button:hover, .tabs button.active { background: var(--soft); color: var(--accent) }
+main { padding: clamp(16px, 3vw, 32px) }
+.panel { display: none }
+.panel.active { display: block }
+.hero {
+  background: linear-gradient(110deg, var(--dark), var(--hero)); color: #fff;
+  border-radius: 20px; padding: clamp(22px, 5vw, 48px); margin-bottom: 22px;
+  display: flex; justify-content: space-between; align-items: center; gap: 28px; overflow: hidden;
+}
+.hero h1, .page-heading h1 {
+  font: 500 clamp(2.05rem, 4.6vw, 3.55rem)/1.06 Georgia, serif; letter-spacing: -.035em;
+  margin: 6px 0 12px;
+}
+.hero p { color: #f8edf5; max-width: 46ch }
+.hero .eyebrow { color: var(--copper); font-weight: 700; font-size: .875rem; overflow-wrap: anywhere }
+.hero-samples { display: flex; flex-shrink: 0; padding-left: 18px }
+.hero-samples span {
+  width: clamp(42px, 6.2vw, 84px); height: clamp(42px, 6.2vw, 84px); margin-left: -16px; border-radius: 50%;
+  border: 1px solid #fff6; background: var(--copper);
+}
+.hero-samples span:nth-child(2) { background: #ab6c73 }
+.hero-samples span:nth-child(3) { background: #82506c }
+.hero-samples span:nth-child(4) { background: #55384d }
+.page-heading { padding: 6px 0 22px }
+.page-heading p { color: var(--muted) }
+.workbench, .theory-grid { display: grid; gap: 16px }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 17px;
+  padding: clamp(15px, 2.3vw, 24px); margin-bottom: 15px; min-width: 0;
+}
+.card h2 { font-size: 1.2rem; line-height: 1.25; margin-bottom: 15px }
+.card h3 { font-size: 1rem }
+.hint, .small { color: var(--muted); font-size: .875rem; line-height: 1.5 }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px }
+.field { min-width: 0; margin-bottom: 13px }
+.spaced { margin-top: 17px }
+label { display: block; font-size: .875rem; font-weight: 600; margin-bottom: 5px }
+input, select, textarea {
+  width: 100%; border: 1px solid var(--line); background: var(--card); border-radius: 9px;
+  padding: 10px 12px; min-width: 0; min-height: 44px; color: var(--ink); font: inherit;
+}
+select {
+  appearance: none; padding-right: 35px;
+  background-image: linear-gradient(45deg, transparent 52%, var(--muted) 52%), linear-gradient(135deg, var(--muted) 52%, transparent 52%);
+  background-position: right 17px center, right 12px center; background-size: 5px 5px; background-repeat: no-repeat;
+}
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1 }
+textarea { min-height: 82px; resize: vertical }
+.btn {
+  border: 0; border-radius: 9px; padding: 10px 14px; min-height: 44px; background: var(--accent);
+  color: #fff; font: inherit; font-size: .875rem; font-weight: 700;
+}
+.btn:not(:disabled):hover { background: var(--accent-hover) }
+.btn.secondary { background: var(--soft); color: var(--accent) }
+.btn.secondary:not(:disabled):hover { background: var(--line); color: var(--ink) }
+.btn.danger { background: var(--danger) }
+.btn.full { width: 100% }
+.btnrow, .item-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px }
+.section-heading {
+  display: grid; grid-template-columns: minmax(0, 1fr) 79px 44px; gap: 7px;
+  align-items: baseline; margin: 10px 0 8px;
+}
+.section-heading span { color: var(--muted); font-size: .875rem }
+.formula-row { display: grid; grid-template-columns: minmax(0, 1fr) 79px 44px; gap: 7px; margin-bottom: 8px }
+.formula-row button {
+  border: 1px solid var(--line); background: transparent; color: var(--danger);
+  border-radius: 9px; font-size: 1.25rem;
+}
+.formula-row button:hover { background: var(--soft) }
+.summary-card { background: var(--dark); color: white; border-color: var(--dark) }
+.summary-card :focus-visible { outline-color: var(--copper) }
+.summary-card .hint, .summary-card .save-status { color: #f3dfec }
+.summary-card .btn { background: var(--copper); color: var(--dark) }
+.summary-card .btn:not(:disabled):hover { background: #fff4ef }
+.totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 12px; gap: 8px }
+.totals div { border: 1px solid #ffffff35; border-radius: 10px; padding: 9px 11px }
+.totals div:last-child { grid-column: 1 / -1; background: #ffffff0e }
+.totals dt { color: #f3dfec; font-size: .875rem }
+.totals dd { font-size: 1.45rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere }
+.mix-bar { display: flex; min-height: 8px; margin-block: 14px 8px; overflow: hidden; border-radius: 99px; background: #ffffff25 }
+.mix-bar span { background: var(--swatch); flex: var(--share) 1 0 }
+.mix-summary { list-style: none; margin: 0 0 14px; padding: 0; font-size: .875rem }
+.mix-summary:empty { margin-bottom: 0 }
+.mix-summary li { display: flex; gap: 10px; justify-content: space-between; align-items: baseline; margin-top: 6px }
+.mix-summary .mix-label { overflow-wrap: anywhere }
+.mix-summary .mix-value { text-align: right; flex-shrink: 0; font-variant-numeric: tabular-nums }
+.mix-dot { display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: var(--swatch) }
+.save-status { margin-top: 8px; font-size: .875rem }
+.save-status:empty { display: none }
+.scale-card .btn { margin-top: 9px }
+.base-mixer .hint { margin-block: 8px 12px }
+.base-mixer .mix-summary { max-width: 36rem }
+.base-mixer .mix-summary li { padding: 6px 9px; border-bottom: 1px solid var(--line) }
+.base-mixer .btn, .base-mixer .save-status { margin-top: 6px }
+.help summary { cursor: pointer; font-weight: 650 }
+.help p { margin-top: 10px; color: var(--muted) }
+.result, .notice { background: var(--soft); border-radius: 10px; padding: 12px; margin: 10px 0 }
+.notice { background: var(--warn); color: #52402b; font-size: .875rem }
+.item { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 9px 0; overflow-wrap: anywhere }
+.item p { font-size: .875rem; color: var(--muted); margin: 5px 0; white-space: pre-wrap }
+.pill { display: inline-block; background: var(--soft); padding: 3px 8px; border-radius: 20px; font-size: .875rem; color: var(--accent); margin-top: 5px }
+.empty { padding: 16px 0; color: var(--muted) }
+.tone-scale { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px }
+.tone-step { text-align: center; font-variant-numeric: tabular-nums; font-size: .875rem }
+.tone-step span { display: block; height: 33px; border-radius: 5px; background: var(--tone) }
+.tone-step[data-selected="true"] { font-weight: 800 }
+.tone-step[data-selected="true"] span { outline: 2px solid var(--accent); outline-offset: 1px }
+.theory-grid .hint { margin: 10px 0 }
+.color-wheel {
+  position: relative; isolation: isolate;
+  width: clamp(106px, 20vw, 146px); aspect-ratio: 1; border-radius: 50%; margin: 0 auto 14px;
+  background: conic-gradient(from -30deg, #f2ce4e 0 60deg, #e48b40 60deg 120deg, #c94d4e 120deg 180deg, #8953a1 180deg 240deg, #466bae 240deg 300deg, #4c875c 300deg);
+  display: grid; place-items: center;
+}
+.color-wheel::after { content: ""; width: 68%; aspect-ratio: 1; border-radius: 50%; background: var(--card) }
+@media (max-width: 640px) {
+  .hero-samples { display: none }
+}
+@media (max-width: 390px) {
+  #calc .card .grid:not(#customRatioBox) { grid-template-columns: 1fr }
+}
+@media (min-width: 720px) {
+  body { padding-bottom: 0 }
+  .tabs { position: static; padding: 8px clamp(16px, 3vw, 32px) 0; background: transparent; justify-content: flex-start; border: 0; gap: 8px }
+  .tabs button { flex: 0 0 auto; padding-inline: 16px }
+  .theory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (min-width: 840px) {
+  .workbench { grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr); align-items: start }
+  .workbench, .theory-grid { gap: 20px }
+}
+.color-wheel::before {
+  content: ""; position: absolute; inset: 4% calc(50% - 2px); z-index: 1;
+  transform: rotate(var(--pair-angle)); border-radius: 2px; background: var(--dark);
+  box-shadow: 0 0 0 1px #fff9;
+}
 </style>
 </head>
 <body>
-<header><div class="eyebrow">Ferramenta profissional · versão 1</div><h1>Colorimetria de Bancada</h1><p>Suas fórmulas, seus parâmetros, seus registros.</p></header>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="#calc" aria-label="Colorimetria de Bancada, início"><span class="brand-mark" aria-hidden="true"></span><span>Colorimetria <small>de Bancada</small></span></a>
+    <button type="button" class="appearance" id="appearanceButton" aria-expanded="false" aria-controls="appearancePanel">Personalizar</button>
+    <div class="appearance-panel" id="appearancePanel" hidden>
+      <label for="identity">Nome do seu estúdio</label>
+      <input id="identity" maxlength="44" placeholder="Colorimetria de Bancada">
+      <label for="theme">Paleta da interface</label>
+      <select id="theme"><option value="ameixa">Ameixa e cobre</option><option value="verde">Verde e mel</option><option value="azul">Azul e pêssego</option></select>
+    </div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Navegação">
+<button class="active" data-tab="calc" aria-current="true">Bancada</button><button data-tab="library">Biblioteca</button><button data-tab="neutral">Cores e tons</button><button data-tab="backup">Backup</button>
+</nav>
 <main>
 <section id="calc" class="panel active">
-<div class="notice"><b>Importante:</b> esta ferramenta calcula quantidades com base nos dados inseridos. Ela não prevê sozinha o resultado químico nem substitui diagnóstico do fio, teste de mecha ou instruções do fabricante. Confira sempre a proporção específica de cada linha.</div>
-<div class="card">
-<h2>Montar uma fórmula</h2>
-<div class="grid">
-<div class="field"><label for="formulaName">Nome da fórmula / cliente (opcional)</label><input id="formulaName" placeholder="Ex.: bege frio · retoque"></div>
-<div class="field"><label for="brand">Marca</label><input id="brand" placeholder="Marca da coloração"></div>
-<div class="field"><label for="line">Linha / produto</label><input id="line" placeholder="Linha ou tonalizante"></div>
-<div class="field"><label for="ratio">Proporção produto : oxidante</label><select id="ratio"><option value="1">1 : 1</option><option value="1.5">1 : 1,5</option><option value="2" selected>1 : 2</option><option value="0.5">2 : 1</option><option value="custom">Personalizada…</option></select></div>
+<div class="hero">
+  <div><p class="eyebrow" id="studioLabel">Colorimetria de Bancada</p><h1>Monte sua fórmula</h1><p>Calcule a mistura, confira a proporção de cada tom e guarde suas receitas de bancada.</p></div>
+  <div class="hero-samples" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 </div>
-<div class="grid" id="customRatioBox" hidden>
-<div class="field"><label>Partes de produto</label><input id="ratioColor" type="number" min="0.1" step="0.1" value="1"></div>
-<div class="field"><label>Partes de oxidante</label><input id="ratioOx" type="number" min="0.1" step="0.1" value="2"></div>
+<details class="card help base-mixer">
+  <summary>Calcular mistura de duas bases</summary>
+  <p class="hint">Estime as proporções pela média ponderada das alturas. O resultado no cabelo depende da linha, dos pigmentos e do teste de mecha.</p>
+  <div class="grid">
+    <div class="field"><label for="blendBaseA">Base A</label><select id="blendBaseA"></select></div>
+    <div class="field"><label for="blendBaseB">Base B</label><select id="blendBaseB"></select></div>
+    <div class="field"><label for="blendTarget">Altura desejada</label><input id="blendTarget" type="number" min="1" max="10" step="any" inputmode="decimal" value="7"></div>
+    <div class="field"><label for="blendMass">Peso total de coloração (g)</label><input id="blendMass" type="number" min="0.01" step="0.01" inputmode="decimal" value="30"></div>
+  </div>
+  <p class="hint" id="blendStatus" role="status"></p>
+  <ul class="mix-summary" id="blendAmounts"></ul>
+  <button class="btn secondary" id="applyBlend" type="button">Adicionar à composição</button>
+  <p class="save-status" id="blendApplied" role="status"></p>
+</details>
+<div class="workbench">
+  <div>
+    <div class="card" id="composition">
+      <h2>Composição</h2>
+      <div class="grid">
+        <div class="field"><label for="formulaName">Nome da fórmula / cliente</label><input id="formulaName" placeholder="Ex.: bege frio · retoque"></div>
+        <div class="field"><label for="brand">Marca</label><input id="brand" placeholder="Marca da coloração"></div>
+        <div class="field"><label for="line">Linha / produto</label><input id="line" placeholder="Linha ou tonalizante"></div>
+        <div class="field"><label for="ratio">Proporção produto : oxidante</label><select id="ratio"><option value="1">1 : 1</option><option value="1.5">1 : 1,5</option><option value="2" selected>1 : 2</option><option value="0.5">2 : 1</option><option value="custom">Personalizada…</option></select></div>
+      </div>
+      <div class="grid" id="customRatioBox" hidden>
+        <div class="field"><label for="ratioColor">Partes de produto</label><input id="ratioColor" type="number" min="0.1" step="any" inputmode="decimal" value="1"></div>
+        <div class="field"><label for="ratioOx">Partes de oxidante</label><input id="ratioOx" type="number" min="0.1" step="any" inputmode="decimal" value="2"></div>
+      </div>
+      <div class="section-heading"><h3>Tons e corretores</h3><span>Gramas</span></div>
+      <div id="mixRows"></div>
+      <button type="button" class="btn secondary" id="addRow">+ Adicionar tom ou corretor</button>
+      <div class="field spaced"><label for="oxidant">Oxidante / observação</label><input id="oxidant" placeholder="Ex.: 10 vol, conforme fabricante"></div>
+      <div class="field"><label for="notes">Observações técnicas</label><textarea id="notes" placeholder="Base, fundo exposto, objetivo ou teste de mecha"></textarea></div>
+    </div>
+    <details class="card help">
+      <summary>Como a conta funciona</summary>
+      <p>A participação de um tom é seu peso dividido pelo peso total de produto, vezes 100. Para a proporção 1 : 2, 30 g de produto pedem 60 g de oxidante e rendem 90 g de mistura.</p>
+      <p>O oxidante é calculado sobre a soma de todas as linhas. Siga as instruções da marca quando a linha exigir uma conta separada para o corretor. A leitura de cor depende do diagnóstico e do teste de mecha.</p>
+    </details>
+  </div>
+  <aside class="bench-results" aria-label="Resultados da fórmula">
+    <div class="card summary-card">
+      <h2>Resumo da mistura</h2>
+      <dl class="totals" aria-live="polite">
+        <div><dt>Produto</dt><dd id="colorTotal">0 g</dd></div>
+        <div><dt>Oxidante</dt><dd id="oxidantTotal">0 g</dd></div>
+        <div><dt>Mistura pronta</dt><dd id="preparedTotal">0 g</dd></div>
+      </dl>
+      <p id="ratioStatus" class="hint"></p>
+      <div id="mixBar" class="mix-bar" aria-hidden="true"></div>
+      <ul id="mixSummary" class="mix-summary"></ul>
+      <button class="btn full" id="saveFormula">Salvar na biblioteca</button>
+      <p class="save-status" id="saveStatus" role="status"></p>
+    </div>
+    <div class="card scale-card">
+      <h2>Redimensionar receita</h2>
+      <div class="field"><label for="scaleMode">Quero pesar</label><select id="scaleMode"><option value="prepared">Mistura pronta</option><option value="product">Só produto</option></select></div>
+      <div class="field"><label for="scaleGoal">Quantidade desejada (g)</label><input type="number" id="scaleGoal" min="0.01" step="0.01" inputmode="decimal" placeholder="Ex.: 90"></div>
+      <p class="hint" id="scaleStatus" role="status">Informe os tons e o peso desejado.</p>
+      <ul id="scaleSummary" class="mix-summary"></ul>
+      <button type="button" class="btn secondary full" id="applyScale" disabled>Aplicar pesos à fórmula</button>
+    </div>
+    <details class="card help">
+      <summary>Atalho de oxidante</summary>
+      <div class="grid spaced"><div class="field"><label for="quickColor">Produto (g)</label><input id="quickColor" type="number" min="0" step="any" inputmode="decimal" placeholder="Ex.: 45"></div>
+      <div class="field"><label for="quickOx">Oxidante</label><input id="quickOx" readonly placeholder="Resultado"></div></div>
+    </details>
+  </aside>
 </div>
-<div class="section-title">Tons e corretores</div>
-<div id="mixRows"></div>
-<div class="btnrow"><button class="btn secondary" id="addRow">＋ Adicionar tom/corretor</button></div>
-<div class="grid" style="margin-top:13px">
-<div class="field"><label for="oxidant">Oxidante / observação</label><input id="oxidant" placeholder="Ex.: 10 vol, conforme fabricante"></div>
-<div class="field"><label for="notes">Observações técnicas</label><input id="notes" placeholder="Base, fundo, objetivo, teste..."></div>
-</div>
-<div class="result" aria-live="polite"><span class="hint">Total de coloração/corretor</span><strong id="colorTotal">0 g</strong><span class="hint" id="oxidantTotal">Oxidante calculado: 0 g</span><div id="mixSummary" class="small" style="margin-top:8px"></div></div>
-<div class="btnrow"><button class="btn full" id="saveFormula">Salvar na biblioteca</button></div>
-<p class="hint">A quantidade de oxidante é calculada sobre a soma das gramas inseridas e a proporção escolhida. Se uma marca tiver instruções diferentes para corretor, cadastre essa regra e calcule separadamente.</p>
-</div>
-<div class="card"><h2>Atalho de cálculo</h2><p class="hint">Digite a quantidade de coloração desejada para descobrir o oxidante pela proporção selecionada.</p><div class="grid"><div class="field"><label>Coloração total (g)</label><input id="quickColor" type="number" min="0" step="0.1" placeholder="Ex.: 45"></div><div class="field"><label>Oxidante necessário</label><input id="quickOx" readonly placeholder="Resultado"></div></div></div>
 </section>
 
-<section id="library" class="panel">
-<div class="card"><h2>Biblioteca de fórmulas</h2><div class="field"><label>Pesquisar</label><input id="searchFormula" placeholder="Nome, marca, linha ou observação"></div><div id="formulaList"></div></div>
+<section id="library" class="panel"><div class="page-heading"><h1>Biblioteca</h1><p>Encontre e reaproveite suas fórmulas salvas.</p></div>
+<div class="card"><div class="field"><label for="searchFormula">Pesquisar</label><input id="searchFormula" placeholder="Nome, marca, linha ou observação"></div><div id="formulaList"></div></div>
 </section>
 
 <section id="neutral" class="panel">
+<div class="page-heading"><h1>Cores e tons</h1><p>Compare alturas de tom e consulte pares de neutralização.</p></div>
+<div class="theory-grid">
+<div class="card">
+  <h2>Altura de tom</h2>
+  <div class="tone-scale" id="toneScale" aria-label="Escala ilustrativa de 1 a 10"></div>
+  <p class="hint">Amostras ilustrativas. Confira a cartela da linha para ver a nomenclatura e os reflexos.</p>
+  <div class="grid">
+    <div class="field"><label for="baseLevel">Base observada</label><select id="baseLevel"></select></div>
+    <div class="field"><label for="targetLevel">Tom desejado</label><select id="targetLevel"></select></div>
+  </div>
+  <div class="result" id="levelDelta" role="status"></div>
+  <p class="hint">A diferença é uma leitura da escala. O diagnóstico do fio e o teste de mecha orientam o procedimento.</p>
+</div>
+<div class="card">
+  <h2>Círculo de neutralização</h2>
+  <div id="colorWheel" class="color-wheel" aria-hidden="true"></div>
+  <label for="reflection">Reflexo observado</label>
+  <select id="reflection"><option value="amarelo">Amarelo</option><option value="laranja">Laranja</option><option value="vermelho">Vermelho</option></select>
+  <div id="complement" class="result" role="status"></div>
+  <p class="hint">Os pares ficam a 180° neste círculo teórico. Para dosagem de corretor, consulte a orientação da linha.</p>
+</div>
+</div>
 <div class="card"><h2>Referências de neutralização</h2><p class="hint">Guia teórico geral. A resposta real depende da altura de tom, do fundo exposto, da porosidade, da concentração e da linha usada.</p>
 <div class="item"><h3>Amarelo</h3><span class="pill">Violeta</span><p>O violeta é a cor oposta convencional do amarelo. Avalie intensidade e altura de tom antes de escolher o produto.</p></div>
 <div class="item"><h3>Laranja</h3><span class="pill">Azul</span><p>O azul pode neutralizar reflexos alaranjados. Excesso pode escurecer visualmente ou deixar aspecto opaco.</p></div>
 <div class="item"><h3>Vermelho</h3><span class="pill">Verde</span><p>O verde pode neutralizar reflexos avermelhados, mas precisa ser compatível com o objetivo e a linha.</p></div>
 <div class="notice">Não existe uma dosagem universal de corretor por altura de tom. Use somente a dosagem prevista pelo fabricante ou uma regra profissional validada para aquele produto. Não misture sistemas incompatíveis.</div>
 <h2 style="margin-top:20px">Minhas regras por produto</h2>
-<div class="grid"><div class="field"><label>Marca</label><input id="ruleBrand" placeholder="Marca"></div><div class="field"><label>Linha / produto</label><input id="ruleLine" placeholder="Linha exata"></div></div>
-<div class="grid"><div class="field"><label>Corretor / reflexo</label><input id="ruleCorrector" placeholder="Ex.: azul"></div><div class="field"><label>Regra de dosagem</label><input id="ruleDose" placeholder="Ex.: conforme manual"></div></div>
-<div class="field"><label>Referência / observações</label><textarea id="ruleNotes" placeholder="Anote a instrução oficial ou sua regra validada"></textarea></div>
+<div class="grid"><div class="field"><label for="ruleBrand">Marca</label><input id="ruleBrand" placeholder="Marca"></div><div class="field"><label for="ruleLine">Linha / produto</label><input id="ruleLine" placeholder="Linha exata"></div></div>
+<div class="grid"><div class="field"><label for="ruleCorrector">Corretor / reflexo</label><input id="ruleCorrector" placeholder="Ex.: azul"></div><div class="field"><label for="ruleDose">Regra de dosagem</label><input id="ruleDose" placeholder="Ex.: conforme manual"></div></div>
+<div class="field"><label for="ruleNotes">Referência / observações</label><textarea id="ruleNotes" placeholder="Anote a instrução oficial ou sua regra validada"></textarea></div>
 <button class="btn full" id="saveRule">Salvar regra</button><div id="ruleList" style="margin-top:12px"></div>
 </div>
 </section>
 
-<section id="backup" class="panel">
-<div class="card"><h2>Dados e backup</h2><p class="hint">As fórmulas e regras ficam neste navegador, neste aparelho. Exporte um backup regularmente e antes de limpar dados do Safari ou trocar de iPhone.</p><div class="btnrow"><button class="btn full" id="exportBackup">Exportar backup (.json)</button><label class="btn secondary full" style="text-align:center;cursor:pointer">Importar backup<input id="importBackup" type="file" accept=".json,application/json" hidden></label></div><div class="field" style="margin-top:14px"><label>Estado local</label><div id="storageStatus" class="result small">Verificando armazenamento…</div></div><div class="notice">A versão publicada usa código acessível publicamente. As fórmulas guardadas no armazenamento local não são enviadas ao repositório. Evite registrar dados pessoais desnecessários de clientes.</div><button class="btn danger full" id="clearData">Apagar todas as fórmulas e regras deste aparelho</button></div>
-<div class="card"><h2>Sobre esta versão</h2><p class="hint">Protótipo independente, sem conexão com serviços externos. Não é afiliado ao Fórmula Exata. As referências são educativas e não substituem as instruções dos fabricantes.</p></div>
+<section id="backup" class="panel"><div class="page-heading"><h1>Dados e backup</h1><p>Leve suas fórmulas e regras para outro navegador ou aparelho.</p></div>
+<div class="card"><h2>Gerenciar arquivos</h2><p class="hint">As fórmulas e regras ficam neste navegador, neste aparelho. Exporte um backup regularmente e antes de limpar dados do Safari ou trocar de iPhone.</p><div class="btnrow"><button class="btn full" id="exportBackup">Exportar backup (.json)</button><button class="btn secondary full" id="pickBackup">Importar backup</button><input id="importBackup" type="file" accept=".json,application/json" hidden></div><div class="field" style="margin-top:14px"><span class="hint">Estado local</span><div id="storageStatus" class="result small">Verificando armazenamento…</div></div><div class="notice">As fórmulas ficam no navegador. Se trocar de endereço, navegador ou aparelho, exporte e importe o arquivo de backup para recuperá-las.</div><button class="btn danger full" id="clearData">Apagar todas as fórmulas e regras deste aparelho</button></div>
+<div class="card"><h2>Sobre esta versão</h2><p class="hint">Ferramenta independente, com armazenamento local. Consulte as instruções de cada fabricante antes de usar uma fórmula.</p></div>
 </section>
 </main>
-<nav class="tabs" aria-label="Navegação">
-<button class="active" data-tab="calc"><b>＋</b>Calcular</button><button data-tab="library"><b>▤</b>Biblioteca</button><button data-tab="neutral"><b>◉</b>Cor</button><button data-tab="backup"><b>⇧</b>Backup</button>
-</nav>
+
 <script>
 const $=id=>document.getElementById(id);
 const KEY='colorimetria_bancada_v1';
@@ -83,30 +354,336 @@ let db={formulas:[],rules:[]};
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');db={formulas:Array.isArray(d.formulas)?d.formulas:[],rules:Array.isArray(d.rules)?d.rules:[]}}catch(e){db={formulas:[],rules:[]}}}
 function persist(){localStorage.setItem(KEY,JSON.stringify(db));renderLibrary();renderRules();updateStatus()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function addMixRow(name='',grams=''){const row=document.createElement('div');row.className='formula-row';row.innerHTML=`<input class="mix-name" aria-label="Tom ou corretor" placeholder="Tom / corretor" value="${esc(name)}"><input class="mix-grams" aria-label="Gramas" type="number" min="0" step="0.1" placeholder="g" value="${esc(grams)}"><button type="button" aria-label="Remover linha">×</button>`;row.querySelector('button').onclick=()=>{row.remove();calc()};row.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));$('mixRows').appendChild(row);calc()}
-function rows(){return [...document.querySelectorAll('#mixRows .formula-row')].map(r=>({name:r.querySelector('.mix-name').value.trim(),grams:Math.max(0,Number(r.querySelector('.mix-grams').value)||0)}))}
-function ratio(){if($('ratio').value==='custom')return (Math.max(.1,Number($('ratioOx').value)||1)/Math.max(.1,Number($('ratioColor').value)||1));return Number($('ratio').value)||1}
-function calc(){const rs=rows(),total=rs.reduce((a,r)=>a+r.grams,0),ox=total*ratio();$('colorTotal').textContent=total.toLocaleString('pt-BR',{maximumFractionDigits:2})+' g';$('oxidantTotal').textContent='Oxidante calculado: '+ox.toLocaleString('pt-BR',{maximumFractionDigits:2})+' g';$('mixSummary').textContent=rs.filter(r=>r.name||r.grams).map(r=>`${r.name||'Sem nome'}: ${r.grams.toLocaleString('pt-BR')} g`).join(' · ');$('quickOx').value=(Math.max(0,Number($('quickColor').value)||0)*ratio()).toLocaleString('pt-BR',{maximumFractionDigits:2})+' g'}
-function currentFormula(){const rs=rows(),total=rs.reduce((a,r)=>a+r.grams,0);return {id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),createdAt:new Date().toISOString(),name:$('formulaName').value.trim(),brand:$('brand').value.trim(),line:$('line').value.trim(),ratio:ratio(),ratioLabel:$('ratio').value==='custom'?`${$('ratioColor').value}:${$('ratioOx').value}`:`1:${$('ratio').value}`,oxidant:$('oxidant').value.trim(),notes:$('notes').value.trim(),mix:rs,total,oxidantGrams:total*ratio()}}
+function addMixRow(name='',grams=''){const row=document.createElement('div');row.className='formula-row';row.innerHTML=`<input class="mix-name" aria-label="Tom ou corretor" placeholder="Tom / corretor" value="${esc(name)}"><input class="mix-grams" aria-label="Gramas" type="number" min="0" step="any" inputmode="decimal" placeholder="g" value="${esc(grams)}"><button type="button" aria-label="Remover linha">×</button>`;row.querySelector('button').onclick=()=>{row.remove();calc()};row.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));$('mixRows').appendChild(row);calc()}
+function rows(){return [...document.querySelectorAll('#mixRows .formula-row')].map(r=>({name:r.querySelector('.mix-name').value.trim(),grams:positive(r.querySelector('.mix-grams').value)}))}
+const displayNumber = new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 2});
+const displayGrams = value => Number.isFinite(value) ? `${displayNumber.format(value)} g` : '—';
+const positive = value => {
+  const number = Number(value);
+  return number > 0 && Number.isFinite(number) ? number : 0;
+};
+const batchTotal = mix => mix.reduce((sum, component) => sum + component.grams, 0);
+
+function ratio() {
+  if ($('ratio').value !== 'custom') return Number($('ratio').value);
+  const product = positive($('ratioColor').value);
+  const oxidant = positive($('ratioOx').value);
+  return product >= 0.1 && oxidant >= 0.1 ? oxidant / product : NaN;
+}
+
+function amountItem(name, value, swatch = '') {
+  const item = document.createElement('li');
+  const label = document.createElement('span');
+  label.className = 'mix-label';
+  if (swatch) {
+    const dot = document.createElement('span');
+    dot.className = 'mix-dot';
+    dot.style.setProperty('--swatch', swatch);
+    dot.setAttribute('aria-hidden', 'true');
+    label.appendChild(dot);
+  }
+  label.append(name);
+  const amount = document.createElement('strong');
+  amount.className = 'mix-value';
+  amount.textContent = value;
+  item.append(label, amount);
+  return item;
+}
+
+function calc() {
+  const mix = rows();
+  const total = batchTotal(mix);
+  const factor = ratio();
+  const oxidant = total * factor;
+  $('colorTotal').textContent = displayGrams(total);
+  $('oxidantTotal').textContent = displayGrams(oxidant);
+  $('preparedTotal').textContent = displayGrams(total + oxidant);
+  $('ratioStatus').textContent = Number.isFinite(factor) ? '' : 'Informe as duas partes da proporção (mínimo 0,1).';
+  $('quickOx').value = displayGrams(positive($('quickColor').value) * factor);
+
+  const bar = $('mixBar');
+  const summary = $('mixSummary');
+  bar.replaceChildren();
+  summary.replaceChildren();
+  bar.hidden = !total || !Number.isFinite(total);
+  if (!bar.hidden) {
+    mix.forEach(({name, grams}, index) => {
+      if (!grams) return;
+      const share = grams / total;
+      const swatch = `var(--swatch-${index % 5 + 1})`;
+      const segment = document.createElement('span');
+      segment.style.setProperty('--share', share);
+      segment.style.setProperty('--swatch', swatch);
+      bar.appendChild(segment);
+      summary.appendChild(amountItem(name || `Componente ${index + 1}`, `${displayGrams(grams)} · ${displayNumber.format(share * 100)}%`, swatch));
+    });
+  }
+  renderScale(mix, total, factor);
+}
+
+// Round the batch to 0.01 g and distribute leftover hundredths by descending remainder.
+function resizeMix(mix, total, goal, factor, mode) {
+  if (!(total > 0 && goal > 0 && Number.isFinite(total) && Number.isFinite(factor))) return null;
+  const productGoal = mode === 'prepared' ? goal / (1 + factor) : goal;
+  const units = Math.round(productGoal * 100);
+  if (!Number.isSafeInteger(units) || units < 1) return null;
+  const weights = mix.map((component, index) => {
+    const exact = component.grams / total * units;
+    const whole = Math.floor(exact);
+    return {index, whole, remainder: exact - whole};
+  });
+  const leftover = units - weights.reduce((sum, weight) => sum + weight.whole, 0);
+  if (leftover < 0 || leftover > weights.length) return null;
+  [...weights].sort((a, b) => b.remainder - a.remainder).slice(0, leftover).forEach(weight => weight.whole++);
+  const product = units / 100;
+  const oxidant = product * factor;
+  if (!Number.isFinite(product + oxidant)) return null;
+  return {weights: weights.map(weight => weight.whole / 100), product, oxidant};
+}
+
+function renderScale(mix, total, factor) {
+  const goal = positive($('scaleGoal').value);
+  const resized = resizeMix(mix, total, goal, factor, $('scaleMode').value);
+  const list = $('scaleSummary');
+  list.replaceChildren();
+  $('applyScale').disabled = !resized;
+  if (!resized) {
+    $('scaleStatus').textContent = total > 0 && goal && Number.isFinite(factor)
+      ? 'Esse peso fica fora da faixa calculável em centésimos de grama.'
+      : 'Informe os tons, a proporção e o peso desejado.';
+    return;
+  }
+  $('scaleStatus').textContent = `${displayGrams(resized.product)} de produto · ${displayGrams(resized.oxidant)} de oxidante · ${displayGrams(resized.product + resized.oxidant)} no total. Pesos arredondados a 0,01 g.`;
+  mix.forEach(({name, grams}, index) => {
+    if (grams) list.appendChild(amountItem(name || `Componente ${index + 1}`, displayGrams(resized.weights[index])));
+  });
+}
+
+$('applyScale').addEventListener('click', () => {
+  const mix = rows();
+  const resized = resizeMix(mix, batchTotal(mix), positive($('scaleGoal').value), ratio(), $('scaleMode').value);
+  if (!resized) return;
+  document.querySelectorAll('#mixRows .mix-grams').forEach((input, index) => {
+    if (mix[index].grams) input.value = resized.weights[index];
+  });
+  $('scaleGoal').value = '';
+  calc();
+  $('scaleStatus').textContent = 'Os pesos recalculados foram aplicados à composição.';
+});
+
+function currentFormula() {
+  const mix = rows();
+  const total = batchTotal(mix);
+  const factor = ratio();
+  const ratioLabel = $('ratio').value === 'custom' ? `${$('ratioColor').value}:${$('ratioOx').value}`
+    : factor === 0.5 ? '2:1' : `1:${factor}`;
+  return {
+    id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+    createdAt: new Date().toISOString(),
+    name: $('formulaName').value.trim(),
+    brand: $('brand').value.trim(),
+    line: $('line').value.trim(),
+    ratio: factor,
+    ratioLabel,
+    oxidant: $('oxidant').value.trim(),
+    notes: $('notes').value.trim(),
+    mix,
+    total,
+    oxidantGrams: total * factor
+  };
+}
+
+function validBackup(data) {
+  if (!Array.isArray(data?.formulas) || !Array.isArray(data.rules)) return false;
+  return data.formulas.every(formula => typeof formula?.id === 'string' && positive(formula.ratio) &&
+    Array.isArray(formula.mix) && formula.mix.every(component => typeof component?.name === 'string' &&
+      Number.isFinite(component.grams) && component.grams >= 0)) &&
+    data.rules.every(rule => typeof rule?.id === 'string');
+}
 function resetForm(){['formulaName','brand','line','oxidant','notes'].forEach(id=>$(id).value='');$('mixRows').innerHTML='';addMixRow();addMixRow();calc()}
-function renderLibrary(){const q=$('searchFormula').value.toLowerCase().trim(),list=db.formulas.filter(f=>[f.name,f.brand,f.line,f.notes].join(' ').toLowerCase().includes(q));$('formulaList').innerHTML=list.length?list.slice().reverse().map(f=>`<div class="item"><h3>${esc(f.name||'Fórmula sem nome')}</h3><p>${esc([f.brand,f.line].filter(Boolean).join(' · ')||'Marca/linha não informada')}</p><p>${(f.mix||[]).map(m=>`${esc(m.name||'Tom')}: ${Number(m.grams).toLocaleString('pt-BR')} g`).join(' + ')}</p><p>Coloração: ${Number(f.total||0).toLocaleString('pt-BR')} g · Oxidante calculado: ${Number(f.oxidantGrams||0).toLocaleString('pt-BR')} g · Proporção ${esc(f.ratioLabel||'')}</p><p>${esc(f.oxidant||'')} ${esc(f.notes||'')}</p><div class="item-actions"><button class="btn secondary" onclick="useFormula('${f.id}')">Reutilizar</button><button class="btn secondary" onclick="duplicateFormula('${f.id}')">Duplicar</button><button class="btn danger" onclick="deleteFormula('${f.id}')">Excluir</button></div></div>`).join(''):'<div class="empty">Nenhuma fórmula salva ainda. Monte uma fórmula e toque em “Salvar na biblioteca”.</div>'}
-function useFormula(id){const f=db.formulas.find(x=>x.id===id);if(!f)return;$('formulaName').value=f.name||'';$('brand').value=f.brand||'';$('line').value=f.line||'';$('oxidant').value=f.oxidant||'';$('notes').value=f.notes||'';let found=[...$('ratio').options].find(o=>o.value===String(f.ratio));if(found)$('ratio').value=found.value;else{$('ratio').value='custom';$('ratioColor').value=1;$('ratioOx').value=f.ratio||1} $('customRatioBox').hidden=$('ratio').value!=='custom';$('mixRows').innerHTML='';(f.mix||[]).forEach(m=>addMixRow(m.name,m.grams));if(!(f.mix||[]).length)addMixRow();document.querySelector('[data-tab="calc"]').click();window.scrollTo({top:0,behavior:'smooth'})}
+function renderLibrary(){const q=$('searchFormula').value.toLowerCase().trim(),list=db.formulas.filter(f=>[f.name,f.brand,f.line,f.notes].join(' ').toLowerCase().includes(q));$('formulaList').innerHTML=list.length?list.slice().reverse().map(f=>`<div class="item"><h3>${esc(f.name||'Fórmula sem nome')}</h3><p>${esc([f.brand,f.line].filter(Boolean).join(' · ')||'Marca/linha não informada')}</p><p>${(f.mix||[]).map(m=>`${esc(m.name||'Tom')}: ${Number(m.grams).toLocaleString('pt-BR')} g`).join(' + ')}</p><p>Coloração: ${Number(f.total||0).toLocaleString('pt-BR')} g · Oxidante calculado: ${Number(f.oxidantGrams||0).toLocaleString('pt-BR')} g · Proporção ${esc(f.ratioLabel||'')}</p><p>${esc(f.oxidant||'')} ${esc(f.notes||'')}</p><div class="item-actions"><button class="btn secondary" data-action="useFormula" data-id="${esc(f.id)}">Reutilizar</button><button class="btn secondary" data-action="duplicateFormula" data-id="${esc(f.id)}">Duplicar</button><button class="btn danger" data-action="deleteFormula" data-id="${esc(f.id)}">Excluir</button></div></div>`).join(''):'<div class="empty">Nenhuma fórmula salva ainda. Monte uma fórmula e toque em “Salvar na biblioteca”.</div>'}
+function wireActions(listId, handlers) {
+  $(listId).addEventListener('click', event => {
+    const button = event.target.closest('button[data-action]');
+    if (button) handlers[button.dataset.action](button.dataset.id);
+  });
+}
+function useFormula(id){const f=db.formulas.find(x=>x.id===id);if(!f)return;$('formulaName').value=f.name||'';$('brand').value=f.brand||'';$('line').value=f.line||'';$('oxidant').value=f.oxidant||'';$('notes').value=f.notes||'';const savedParts = String(f.ratioLabel || '').split(':').map(Number);
+  const preset = [...$('ratio').options].find(option => option.value === String(f.ratio));
+  const matchingParts = savedParts.length === 2 && savedParts.every(part => part >= 0.1 && Number.isFinite(part)) &&
+    Math.abs(savedParts[1] / savedParts[0] - f.ratio) < 1e-10;
+  const canonical = f.ratio === 0.5 ? '2:1' : `1:${f.ratio}`;
+  if (preset && (!matchingParts || f.ratioLabel === canonical)) {
+    $('ratio').value = preset.value;
+  } else {
+    $('ratio').value = 'custom';
+    $('ratioColor').value = matchingParts ? savedParts[0] : Math.max(1, 1 / f.ratio);
+    $('ratioOx').value = matchingParts ? savedParts[1] : Math.max(1, f.ratio);
+  } $('customRatioBox').hidden=$('ratio').value!=='custom';$('mixRows').innerHTML='';(f.mix||[]).forEach(m=>addMixRow(m.name,m.grams));if(!(f.mix||[]).length)addMixRow();document.querySelector('[data-tab="calc"]').click();window.scrollTo({top:0,behavior:'smooth'})}
 function duplicateFormula(id){const f=db.formulas.find(x=>x.id===id);if(!f)return;const copy=JSON.parse(JSON.stringify(f));copy.id=crypto.randomUUID?crypto.randomUUID():String(Date.now());copy.name=(copy.name||'Fórmula')+' (cópia)';copy.createdAt=new Date().toISOString();db.formulas.push(copy);persist()}
 function deleteFormula(id){if(confirm('Excluir esta fórmula salva?')){db.formulas=db.formulas.filter(f=>f.id!==id);persist()}}
 function ruleFromForm(){return{id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),brand:$('ruleBrand').value.trim(),line:$('ruleLine').value.trim(),corrector:$('ruleCorrector').value.trim(),dose:$('ruleDose').value.trim(),notes:$('ruleNotes').value.trim()}}
-function renderRules(){$('ruleList').innerHTML=db.rules.length?db.rules.slice().reverse().map(r=>`<div class="item"><h3>${esc(r.brand||'Marca não informada')} · ${esc(r.line||'Linha não informada')}</h3><span class="pill">${esc(r.corrector||'Corretor')}</span><p><b>Dosagem:</b> ${esc(r.dose||'Não informada')}</p><p>${esc(r.notes||'')}</p><div class="item-actions"><button class="btn danger" onclick="deleteRule('${r.id}')">Excluir regra</button></div></div>`).join(''):'<div class="empty">Nenhuma regra cadastrada.</div>'}
+function renderRules(){$('ruleList').innerHTML=db.rules.length?db.rules.slice().reverse().map(r=>`<div class="item"><h3>${esc(r.brand||'Marca não informada')} · ${esc(r.line||'Linha não informada')}</h3><span class="pill">${esc(r.corrector||'Corretor')}</span><p><b>Dosagem:</b> ${esc(r.dose||'Não informada')}</p><p>${esc(r.notes||'')}</p><div class="item-actions"><button class="btn danger" data-action="deleteRule" data-id="${esc(r.id)}">Excluir regra</button></div></div>`).join(''):'<div class="empty">Nenhuma regra cadastrada.</div>'}
 function deleteRule(id){if(confirm('Excluir esta regra?')){db.rules=db.rules.filter(r=>r.id!==id);persist()}}
 function updateStatus(){$('storageStatus').textContent=`${db.formulas.length} fórmula(s) e ${db.rules.length} regra(s) salvas neste navegador.`}
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));if(b.dataset.tab==='library')renderLibrary();if(b.dataset.tab==='neutral')renderRules()}));
+function showPanel(id) {
+  document.querySelectorAll('.tabs button').forEach(button => {
+    const active = button.dataset.tab === id;
+    button.classList.toggle('active', active);
+    if (active) button.setAttribute('aria-current', 'true');
+    else button.removeAttribute('aria-current');
+  });
+  document.querySelectorAll('.panel').forEach(panel => panel.classList.toggle('active', panel.id === id));
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('.tabs button').forEach(button => button.addEventListener('click', () => showPanel(button.dataset.tab)));
+document.querySelector('.brand').addEventListener('click', event => { event.preventDefault(); showPanel('calc'); });
+wireActions('formulaList', {useFormula, duplicateFormula, deleteFormula});
+wireActions('ruleList', {deleteRule});
 $('addRow').onclick=()=>addMixRow();
 $('ratio').onchange=()=>{$('customRatioBox').hidden=$('ratio').value!=='custom';calc()};
-['ratioColor','ratioOx','quickColor'].forEach(id=>$(id).addEventListener('input',calc));
-$('saveFormula').onclick=()=>{const f=currentFormula();if(!f.mix.some(m=>m.grams>0)){alert('Informe pelo menos uma quantidade em gramas.');return}db.formulas.push(f);persist();alert('Fórmula salva neste aparelho.');resetForm()};
+['ratioColor','ratioOx','quickColor','scaleGoal','scaleMode'].forEach(id=>$(id).addEventListener('input',calc));
+$('saveFormula').onclick=()=>{const f=currentFormula();if(!Number.isFinite(f.ratio)||!Number.isFinite(f.oxidantGrams)||!f.total){$('saveStatus').textContent='Preencha a proporção e informe pelo menos um peso válido.';return}db.formulas.push(f);persist();$('saveStatus').textContent='Fórmula salva neste aparelho.';resetForm()};
 $('searchFormula').addEventListener('input',renderLibrary);
 $('saveRule').onclick=()=>{const r=ruleFromForm();if(!r.brand&&!r.line&&!r.corrector&&!r.dose&&!r.notes){alert('Preencha pelo menos um campo da regra.');return}db.rules.push(r);persist();['ruleBrand','ruleLine','ruleCorrector','ruleDose','ruleNotes'].forEach(id=>$(id).value='');alert('Regra salva neste aparelho.')};
-$('exportBackup').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Colorimetria de Bancada',version:1,exportedAt:new Date().toISOString(),...db},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='backup-colorimetria-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-$('importBackup').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const d=JSON.parse(await file.text());if(!Array.isArray(d.formulas)||!Array.isArray(d.rules))throw Error('Formato');if(!confirm(`Importar ${d.formulas.length} fórmula(s) e ${d.rules.length} regra(s)? Isso substituirá os dados atuais.`))return;db={formulas:d.formulas,rules:d.rules};persist();alert('Backup importado.')}catch(err){alert('Não foi possível importar. Selecione um backup JSON válido desta calculadora.')}e.target.value=''};
+$('exportBackup').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Colorimetria de Bancada',version:2,exportedAt:new Date().toISOString(),...db},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='backup-colorimetria-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('pickBackup').onclick=()=>$('importBackup').click();
+$('importBackup').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const d=JSON.parse(await file.text());if(!validBackup(d))throw Error('Formato');if(!confirm(`Importar ${d.formulas.length} fórmula(s) e ${d.rules.length} regra(s)? Isso substituirá os dados atuais.`))return;db={formulas:d.formulas,rules:d.rules};persist();alert('Backup importado.')}catch(err){alert('Não foi possível importar. Selecione um backup JSON válido desta calculadora.')}finally{e.target.value=''}};
 $('clearData').onclick=()=>{if(confirm('Isso apagará permanentemente as fórmulas e regras locais deste navegador. Você exportou um backup?')&&confirm('Confirmar exclusão de todos os dados?')){db={formulas:[],rules:[]};persist();alert('Dados locais apagados.')}};
+const levels = [
+  ['Preto', '#292026'], ['Castanho muito escuro', '#36272c'], ['Castanho escuro', '#4a3333'],
+  ['Castanho médio', '#5c413a'], ['Castanho claro', '#765747'], ['Louro escuro', '#8c6952'],
+  ['Louro médio', '#a98160'], ['Louro claro', '#c29972'], ['Louro muito claro', '#d4b88e'],
+  ['Louro claríssimo', '#e9d5af']
+];
+levels.forEach(([name, color], index) => {
+  const level = index + 1;
+  const swatch = document.createElement('div');
+  swatch.className = 'tone-step';
+  swatch.style.setProperty('--tone', color);
+  const patch = document.createElement('span');
+  patch.setAttribute('aria-hidden', 'true');
+  swatch.append(patch, String(level));
+  $('toneScale').appendChild(swatch);
+  ['baseLevel', 'targetLevel', 'blendBaseA', 'blendBaseB'].forEach(id => $(id).add(new Option(`${level} · ${name}`, level)));
+});
+$('baseLevel').value = '5';
+$('targetLevel').value = '7';
+
+function compareLevels() {
+  const base = Number($('baseLevel').value);
+  const target = Number($('targetLevel').value);
+  const difference = target - base;
+  Array.from($('toneScale').children).forEach((step, index) => {
+    step.dataset.selected = index + 1 === base || index + 1 === target;
+  });
+  if (!difference) {
+    $('levelDelta').textContent = 'Base e alvo têm a mesma altura de tom.';
+    return;
+  }
+  const gap = Math.abs(difference);
+  $('levelDelta').textContent = `O alvo está ${gap} ${gap === 1 ? 'nível' : 'níveis'} ${difference > 0 ? 'acima' : 'abaixo'} da base (${target} − ${base} = ${difference > 0 ? '+' : ''}${difference}).`;
+}
+['baseLevel', 'targetLevel'].forEach(id => $(id).addEventListener('change', compareLevels));
+compareLevels();
+
+$('blendBaseA').value = '5';
+$('blendBaseB').value = '9';
+
+function readBlend() {
+  const a = Number($('blendBaseA').value);
+  const b = Number($('blendBaseB').value);
+  const target = $('blendTarget').valueAsNumber;
+  const mass = $('blendMass');
+  if (a === b) return {error: 'Escolha duas bases com alturas diferentes.'};
+  if (!Number.isFinite(target) || target < Math.min(a, b) || target > Math.max(a, b)) {
+    return {error: `Escolha uma altura desejada entre ${Math.min(a, b)} e ${Math.max(a, b)}.`};
+  }
+  if (!mass.validity.valid || !positive(mass.value)) {
+    return {error: 'Informe um peso de coloração a partir de 0,01 g, com até duas casas decimais.'};
+  }
+
+  const shareB = (target - a) / (b - a);
+  const components = [{name: `Base ${a}`, grams: 1 - shareB}, {name: `Base ${b}`, grams: shareB}];
+  const result = resizeMix(components, 1, mass.valueAsNumber, 0, 'product');
+  if (!result) return {error: 'Informe um peso menor para calcular a mistura.'};
+  return {components, weights: result.weights};
+}
+
+function renderBlend() {
+  const blend = readBlend();
+  const amounts = $('blendAmounts');
+  amounts.replaceChildren();
+  $('blendApplied').textContent = '';
+  $('applyBlend').disabled = Boolean(blend.error);
+  $('blendStatus').textContent = blend.error || 'Percentuais teóricos. Pesos arredondados a 0,01 g.';
+  if (blend.error) return;
+  blend.components.forEach(({name, grams: share}, index) => {
+    amounts.appendChild(amountItem(name, `${displayGrams(blend.weights[index])} · ${displayNumber.format(share * 100)}%`));
+  });
+}
+
+['blendBaseA', 'blendBaseB', 'blendTarget', 'blendMass'].forEach(id => $(id).addEventListener('input', renderBlend));
+$('applyBlend').addEventListener('click', () => {
+  const blend = readBlend();
+  if (blend.error) return;
+  const existing = rows();
+  Array.from($('mixRows').children).forEach((row, index) => {
+    if (!existing[index].name && !existing[index].grams) row.remove();
+  });
+  blend.components.forEach(({name}, index) => {
+    if (blend.weights[index]) addMixRow(name, blend.weights[index]);
+  });
+  $('blendApplied').textContent = 'Pesos adicionados à composição. Confira a proporção de oxidante da linha usada.';
+  $('composition').scrollIntoView({block: 'start'});
+});
+renderBlend();
+
+const complements = {
+  amarelo: ['Amarelo', 'Violeta', 0],
+  laranja: ['Laranja', 'Azul', 60],
+  vermelho: ['Vermelho', 'Verde', 120]
+};
+function showComplement() {
+  const [reflection, complement, angle] = complements[$('reflection').value];
+  $('complement').textContent = `${reflection} e ${complement.toLowerCase()} · ${angle}° e ${angle + 180}°`;
+  $('colorWheel').style.setProperty('--pair-angle', `${angle}deg`);
+}
+$('reflection').addEventListener('change', showComplement);
+showComplement();
+
+const appearanceKey = 'colorimetria_bancada_aparencia';
+const themeColors = {ameixa: '#251b29', verde: '#1a3025', azul: '#1c283d'};
+function setAppearance() {
+  const theme = $('theme').value;
+  const name = $('identity').value.trim();
+  document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]').content = themeColors[theme];
+  $('studioLabel').textContent = name || 'Colorimetria de Bancada';
+  try { localStorage.setItem(appearanceKey, JSON.stringify({theme, name})); } catch {}
+}
+try {
+  const appearance = JSON.parse(localStorage.getItem(appearanceKey) || '{}');
+  $('identity').value = typeof appearance.name === 'string' ? appearance.name.slice(0, 44) : '';
+  $('theme').value = Object.hasOwn(themeColors, appearance.theme) ? appearance.theme : 'ameixa';
+} catch {}
+setAppearance();
+$('appearanceButton').addEventListener('click', () => {
+  const panel = $('appearancePanel');
+  panel.hidden = !panel.hidden;
+  $('appearanceButton').setAttribute('aria-expanded', !panel.hidden);
+  if (!panel.hidden) $('identity').focus();
+});
+$('appearancePanel').addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    $('appearancePanel').hidden = true;
+    $('appearanceButton').setAttribute('aria-expanded', 'false');
+    $('appearanceButton').focus();
+  }
+});
+$('identity').addEventListener('input', setAppearance);
+$('theme').addEventListener('change', setAppearance);
+
 load();addMixRow();addMixRow();renderLibrary();renderRules();updateStatus();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
